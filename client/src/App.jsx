@@ -1,12 +1,13 @@
 
-// main.js
+// App.js
 
 import { useState } from 'react'
-import './App.css'
+
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Login from './component/Login';
 import Register from './component/Register';
 import TestChat from './component/TestChat';
+import ChatPage from './component/ChatPage';
 
 function App() {
   
@@ -25,6 +26,11 @@ function App() {
     {
       path : "/home",
       element : <><TestChat /></>
+    },
+
+    {
+      path : "/chat-with-friend",
+      element : <><ChatPage /></>
     },
   ])
 

@@ -1,3 +1,4 @@
+
 // main.js (Node)
 
 const express = require("express");
@@ -9,6 +10,8 @@ const { register_User_Router } = require("./router/Register_Router");
 const chatSocket = require("./sockets/chatSocket");
 const http = require("http");
 const socketIo = require("socket.io");
+const { Show_Friends_Name_Router } = require("./router/Show_Friends_Name_Router");
+const { Friend_Click_Connect_Room_Router } = require("./router/Friend_Click_Connect_Room_Router");
 
 const app = express();
 
@@ -21,6 +24,10 @@ app.use(express.urlencoded({ extended: true }));
 app.use(Login_Router);
 
 app.use(register_User_Router);
+
+app.use(Show_Friends_Name_Router);
+
+app.use(Friend_Click_Connect_Room_Router);
 
 // Create HTTP server & attach Socket.IO
 const server = http.createServer(app);
@@ -38,7 +45,7 @@ const PORT = 7878;
 
 mySqlPool
     .query("SELECT 1")
-    .then(() => {
+    .then(() => {   
         console.log("Database connected Successfully".bgGreen);
 
         server.listen(PORT, () => {
@@ -51,3 +58,6 @@ mySqlPool
 
 
 
+
+
+    
